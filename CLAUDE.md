@@ -13,6 +13,7 @@ Kotlin Multiplatform + Compose Multiplatform app targeting Android and iOS. UI i
 - iOS simulator tests (runs `commonTest` + `iosTest`, macOS only): `./gradlew :shared:iosSimulatorArm64Test`
 - Single test: append `--tests "com.padma.kmplistdemoapp.SharedCommonTest"` (or `...SharedCommonTest.example` for one method) to either test task
 - Android instrumented tests (needs a running device or emulator): `./gradlew :shared:connectedAndroidDeviceTest`
+- CI: GitHub Actions in `.github/workflows/ci.yml`. The Android job (debug APK + `testAndroidHostTest`, APK uploaded as an artifact) runs on every push and pull request; the iOS job (unsigned simulator build of `iosApp` with `xcodebuild`) runs only on pull requests to `main`. Both use Azul Zulu JDK 21, matching `gradle/gradle-daemon-jvm.properties`.
 - iOS app: open `iosApp/iosApp.xcodeproj` in Xcode and run; the Xcode build invokes Gradle to produce the `Shared` framework.
 
 No lint/formatter is configured beyond `kotlin.code.style=official`.
