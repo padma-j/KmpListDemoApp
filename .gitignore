@@ -18,3 +18,16 @@ captures
 **/xcshareddata/WorkspaceSettings.xcsettings
 node_modules/
 prompts.md
+
+# Secrets and signing files: never commit these.
+# CI secrets go in GitHub: Settings → Secrets and variables → Actions.
+.env
+.env.*
+keystore.properties
+*.jks
+*.keystore
+*.p12
+*.p8
+*.pem
+*.mobileprovision
+*.provisionprofile
