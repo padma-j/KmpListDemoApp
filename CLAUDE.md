@@ -34,6 +34,13 @@ New features should generally go in `shared/commonMain`; the platform app module
 
 All versions are managed in `gradle/libs.versions.toml` (Kotlin 2.5, Compose Multiplatform 1.13, AGP 9.3, compile/target SDK 37, min SDK 24, JVM target 11). Lifecycle ViewModel/runtime-compose are already on the `commonMain` classpath. Gradle configuration cache and build cache are enabled.
 
+## Secrets
+
+- Never commit API keys, tokens, passwords, `local.properties`, `.env` files or signing files (Android keystores `*.jks`/`*.keystore`, Apple `*.p12`/`*.p8` certificates and keys, `*.mobileprovision` profiles). `.gitignore` blocks these patterns; never force-add them.
+- CI secrets go in GitHub under **Settings → Secrets and variables → Actions** and are read in workflows as `${{ secrets.NAME }}`. Never print them in logs, even transformed (base64, split). Workflows on pull requests from forks don't receive secrets.
+- Local secret values go in `local.properties` (ignored) or environment variables, never in tracked source or Gradle files.
+- The repo is public. GitHub secret scanning and push protection are enabled, but check staged files before every commit anyway.
+
 ## Needed Later
 
 Keep this list current: whenever you recommend something the user should add or set up later, add it here in the same turn, and remove items once they are done.
